@@ -955,7 +955,8 @@ function obsStatusText() {
   return { connected: 'Conectado ao OBS', connecting: 'Conectando…', disabled: 'Desativado', error: 'Erro: ' + (o.error || '') }[o.status] || '';
 }
 function settingRow(k, title, d, val) {
-  return `<div class="setting-row"><div><div>${title}</div>${d ? `<div class="d">${d}</div>` : ''}</div><span class="switch"><input type="checkbox" data-set="${k}" ${val ? 'checked' : ''}><span></span></span></div>`;
+  // the whole row is a <label>, so clicking the text or the switch toggles the hidden checkbox
+  return `<label class="setting-row"><div><div>${title}</div>${d ? `<div class="d">${d}</div>` : ''}</div><span class="switch"><input type="checkbox" data-set="${k}" ${val ? 'checked' : ''}><span></span></span></label>`;
 }
 
 /* ------------------------------------------------------------------ manage macros */
