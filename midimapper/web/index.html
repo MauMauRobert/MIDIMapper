@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIDIMapper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" class="logo"><rect x="1" y="1" width="22" height="22" rx="5" fill="#161922"/><rect x="4" y="4" width="7" height="7" rx="1.6" fill="#7c5cff"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="#00c8aa"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="#ff5c8a"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="#ffb800"/></svg>
+    <span>MIDIMapper</span>
+  </div>
+  <div class="profile-wrap">
+    <button id="profileBtn" class="btn profile-btn" title="Perfil ativo">
+      <span class="dot-accent"></span><span id="profileName">Perfil</span>
+      <svg viewBox="0 0 24 24" class="chev"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div id="profileMenu" class="dropdown hidden"></div>
+  </div>
+  <div id="monitor" class="monitor" title="Último evento MIDI recebido">Aguardando MIDI…</div>
+  <div class="spacer"></div>
+  <div class="menu-wrap">
+    <button class="btn ghost" id="fileBtn">Arquivo</button>
+    <div id="fileMenu" class="dropdown right hidden">
+      <button data-act="settings">Configurações…</button>
+      <button data-act="manage">Gerenciar macros…</button>
+      <button data-act="padcolors">Cores dos pads (SMC-PAD)…</button>
+      <div class="sep"></div>
+      <button data-act="import">Importar macros…</button>
+      <button data-act="export">Exportar macros…</button>
+      <button data-act="folder">Abrir pasta de dados</button>
+      <div class="sep"></div>
+      <button data-act="quit">Sair</button>
+    </div>
+  </div>
+  <button class="btn icon" id="settingsBtn" title="Configurações">
+    <svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
+
+<div id="banner"></div>
+
+<section class="last-strip">
+  <span class="label">Último acionado</span>
+  <div id="lastList" class="last-list"><span class="muted">Nada ainda — pressione um controle com macro.</span></div>
+</section>
+
+<main id="devices"></main>
+
+<div id="modals"></div>
+<div id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
