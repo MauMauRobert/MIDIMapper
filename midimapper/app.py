@@ -107,6 +107,8 @@ class Core:
             "last": list(self.last),
             "capture": self.capture,
             "pad_colors": copy.deepcopy(self.pad_colors),
+            "config_error": self.cfg.load_error,
+            "config_readonly": self.cfg.readonly,
         }
 
     def full_state(self):
@@ -115,7 +117,11 @@ class Core:
 
     def config_changed(self, save=True):
         if save:
-            self.cfg.save()
+            try:
+                self.cfg.save()
+            except Exception as e:
+                log.exception("save failed")
+                self.notify_error(f"Não foi possível salvar: {e}")
         self.push("config", copy.deepcopy(self.cfg.data))
         if self.tray:
             try:
@@ -751,6 +757,18 @@ class Api:
         self._core.config_changed()
         return {"ok": True}
 
+    def reload_config(self):
+        ok = self._core.cfg.reload()
+        self._core.config_changed(save=False)
+        self._core.push("status", self._core.runtime())
+        return {"ok": ok, "error": self._core.cfg.load_error}
+
+    def dismiss_config_error(self):
+        if not self._core.cfg.readonly:
+            self._core.cfg.load_error = None
+            self._core.push("status", self._core.runtime())
+        return True
+
     def open_config_folder(self):
         os.makedirs(CONFIG_DIR, exist_ok=True)
         os.startfile(CONFIG_DIR)
@@ -790,6 +808,7 @@ def main():
     logging.basicConfig(filename=os.path.join(CONFIG_DIR, "log.txt"), level=logging.INFO,
                         format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
+    log.info("start %s %s args=%s", __version__, sys.executable, sys.argv[1:])
     if not winutil.acquire_single_instance():
         hwnd = winutil.find_window_by_title(WINDOW_TITLE)
         if hwnd:

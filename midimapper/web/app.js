@@ -241,6 +241,16 @@ function usesObs() {
 function renderBanner() {
   const o = S.runtime.obs || {};
   const b = $('#banner');
+  if (S.runtime.config_error) {
+    const ro = S.runtime.config_readonly;
+    b.innerHTML = `<div class="banner" style="${ro ? 'background:rgba(255,84,112,.1);border-color:rgba(255,84,112,.5);color:#ff9aab' : ''}">${svg('save')}<span>${esc(S.runtime.config_error)}</span><div class="spacer"></div>
+      ${ro ? '<button class="btn small" id="cfgRetry">Tentar novamente</button>' : '<button class="btn small" id="cfgOk">OK</button>'}
+      <button class="btn small ghost" id="cfgFolder">Abrir pasta</button></div>`;
+    const r = $('#cfgRetry'); if (r) r.onclick = async () => { const x = await api.reload_config(); toast(x.ok ? 'Macros carregadas.' : (x.error || 'Ainda não foi possível ler.'), x.ok ? 'ok' : 'error', 5000); };
+    const k = $('#cfgOk'); if (k) k.onclick = () => api.dismiss_config_error();
+    $('#cfgFolder').onclick = () => api.open_config_folder();
+    return;
+  }
   if (usesObs() && o.status !== 'connected') {
     const why = o.status === 'disabled' ? 'A integração com o OBS está desativada nas configurações.' : (o.error || 'Conectando…');
     b.innerHTML = `<div class="banner">${svg('obs')}<span><b>OBS não conectado.</b> Macros com ações do OBS não vão funcionar. ${esc(why)}</span><div class="spacer"></div><button class="btn small" id="bannerFix">Configurar</button></div>`;
